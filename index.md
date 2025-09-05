@@ -29,7 +29,7 @@ Contact: mlesani AT ucsc.edu
 <p class="emph">
 I have positions for motivated students. I will be glad to hear about your interests and accomplishments.
 **But you must be working hard** !!!
-</p> 
+</p>
 
 I am an associate professor at the Computer Science and Engineering Department of the University of California, Santa Cruz. I was a postdoc at MIT, obtained my PhD from UCLA, my MS in artificial intelligence from Sharif University of Technology and my BS in software engineering from University of Tehran. My research interests are reliability and security of software systems especially concurrent and distributed systems. Our recent focus is on secure replicated systems and distributed machine learning. I received the NSF CAREER award in 2020 and DARPA YFA award in 2022. My research has been recognized as SIGPLAN Research Highlight in 2019, received the distinguished paper award at OOPSLA 2018 and has been supported by multiple NSF grants.
 
