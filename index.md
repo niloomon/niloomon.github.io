@@ -18,7 +18,7 @@
 ![](images/Mohsen.jpg)
 
 <ul class="airlist">
-- Niloofar Montazeri :)
+- Niloofar Montazeri
 - [Assistant Teaching Professor]()
 - [Computer Science and Engineering Department](https://engineering.ucsc.edu/departments/computer-science-and-engineering/)
 - [University of California, Santa Cruz](https://www.ucsc.edu/)
