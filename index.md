@@ -24,7 +24,7 @@
 - [University of California, Santa Cruz](https://www.ucsc.edu/)
 </ul>
 
-Contact: mlesani AT ucsc.edu
+Contact: nimontaz AT ucsc.edu
 
 <p class="emph">
 I have positions for motivated students. I will be glad to hear about your interests and accomplishments.
