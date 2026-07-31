@@ -38,7 +38,7 @@ Folders
 -------
 
    images/      pictures used in the page
-   downloads/   the CV and any other file to link to
+   downloads/Papers/  the paper pdfs linked from the publication list
 
 The rest of the files in the folder are machinery: md2html does the markdown to
 html conversion, template.html is the page skeleton it fills in, and
