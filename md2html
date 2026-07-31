@@ -1,0 +1,157 @@
+#!/bin/bash
+
+#  Converts a .md file to .html.
+#  Usage:  ./md2html index.md
+#
+#  Note this assumes that the title of the page is in the file title.txt; otherwise, it takes the file name as the title.
+#  It copies the style files into the current folder.
+#  The helper files (styling.css, styling.js, template.html) are kept next to this script in ./helpers,
+#  so that this repository is self-contained.
+#
+#  Works on both macOS and Linux. It needs pandoc:
+#     macOS:  brew install pandoc
+#     Linux:  sudo apt install pandoc
+
+# Directory of this script.
+HELPERS="$(cd "$(dirname "$0")" && pwd)/helpers"
+
+if ! command -v pandoc > /dev/null 2>&1; then
+   echo "Error: pandoc is not installed."
+   echo "  On macOS, install it with:  brew install pandoc"
+   echo "  (and if brew itself is missing, see https://brew.sh)"
+   echo "  On Linux, install it with:  sudo apt install pandoc"
+   exit 1
+fi
+
+if [ -z "$1" ]; then
+   echo "Usage: $0 <file.md>"
+   exit 1
+fi
+
+folder=$(dirname "$1")
+name=$(basename "$1")
+bname="${name%.*}"
+
+
+#    styling.css
+if test -f "../../styling.css"; then
+   cp "$HELPERS/styling.css" ./../..
+   pref="../../"
+elif test -f "../styling.css"; then
+   cp "$HELPERS/styling.css" ./..
+   pref="../"
+else
+   cp "$HELPERS/styling.css" .
+   pref=""
+fi
+
+#    styling.js
+if test -f "../../styling.js"; then
+   cp "$HELPERS/styling.js" ./../..
+   jspref="../../"
+elif test -f "../styling.js"; then
+   cp "$HELPERS/styling.js" ./..
+   jspref="../"
+else
+   cp "$HELPERS/styling.js" .
+   jspref=""
+fi
+
+if [ -s "title.txt" ]; then
+   # The file exists and is not empty.
+   pagename=$(cat "title.txt")
+else
+   file="$folder/$name"
+
+   # Extract the title from the YAML metadata if present.
+   pagename=$(awk '
+      BEGIN {in_block=0}
+      /^---$/ {
+         if (in_block) exit;
+         else {in_block=1; next}
+      }
+      in_block && /^title:/ {
+         sub(/^title:[ \t]*"?/, "", $0)
+         sub(/"?$/, "", $0)
+         print $0
+         exit
+      }
+   ' "$file")
+
+   if [ -z "$pagename" ]; then
+
+      # If the title is commented still read it.
+      pagename=$(awk '
+         BEGIN {in_block=0}
+         /^<!-----$/ {
+            if (in_block) exit;
+            else {in_block=1; next}
+         }
+         in_block && /^title:/ {
+            sub(/^title:[ \t]*"?/, "", $0)
+            sub(/"?$/, "", $0)
+            print $0
+            exit
+         }
+      ' "$file")
+   fi
+
+   if [ -z "$pagename" ]; then
+      pagename="$bname"
+   fi
+
+fi
+
+echo "<script src=\"${jspref}styling.js\"></script>" > include-js.html
+
+# markdown_strict instead of markdown would prevent Setext (-/=) headers.
+# The awk script below turns indented lines into list items and keeps
+# YAML blocks and fenced code blocks untouched.
+
+awk '
+  BEGIN {
+    in_yaml = 0
+    in_code = 0
+  }
+
+  # --- YAML handling ---
+  NR==1 && /^---$/ { in_yaml=1; print; next }
+  in_yaml && /^---$/ { in_yaml=0; print; next }
+  in_yaml { print; next }
+
+  # --- Fenced code block toggle ---
+  /^```/ {
+    in_code = !in_code
+    print
+    next
+  }
+
+  # --- Do nothing inside code blocks ---
+  in_code { print; next }
+
+  # --- List normalization ---
+  /^[ \t]*- / { print; next }
+  /^[ \t]+/ {
+    sub(/^[ \t]+/, "&- ")
+    print
+    next
+  }
+
+  { print }
+' "$name" | \
+pandoc -s \
+--from markdown+smart+lists_without_preceding_blankline-simple_tables-multiline_tables+hard_line_breaks \
+--to=html5 \
+--template="$HELPERS/template.html" \
+--css="${pref}styling.css" \
+--metadata pagetitle="$pagename" \
+--include-in-header=include-js.html \
+-o "$bname.html" \
+--mathml \
+--number-sections
+
+# Note: In order to print the author and institution, the header of the default template is edited.
+
+rm -f include-js.html
+
+echo "Generated $folder/$bname.html"
