@@ -1,7 +1,7 @@
 <!-----
 title: "Niloofar Montazeri"
 ----->
-<a name="home"></a> <div class="navbar"> [Home](#home) &nbsp;&nbsp; [Research](#research) &nbsp;&nbsp; [Publications](#publications) &nbsp;&nbsp; [Teaching](#teaching) &nbsp;&nbsp; [Service](#service) </div>
+<a name="home"></a> <div class="navbar"> [Home](#home) &nbsp;&nbsp; [Research](#research) &nbsp;&nbsp; [Publication](#publication) &nbsp;&nbsp; [Teaching](#teaching) &nbsp;&nbsp; [Service](#service) </div>
 
 <!-- ********************************************** -->
 
@@ -44,7 +44,7 @@ How can parsing and language modeling improve continuous speech recognition for 
 How can we design instruction that keeps students engaged and makes introductory computing courses more effective and more inclusive?
 
 **********************************************
-# Publications
+# Publication
 
 - Zero-label Anaphora Resolution for Off-Script User Queries in Goal-Oriented Dialog Systems
 ICSC '22 (IEEE International Conference on Semantic Computing), pp. 217-224
