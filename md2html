@@ -4,16 +4,15 @@
 #  Usage:  ./md2html index.md
 #
 #  Note this assumes that the title of the page is in the file title.txt; otherwise, it takes the file name as the title.
-#  It copies the style files into the current folder.
-#  The helper files (styling.css, styling.js, template.html) are kept next to this script in ./helpers,
-#  so that this repository is self-contained.
+#  The style files styling.css and styling.js and the page template template.html
+#  live next to this script, so that this repository is self-contained.
 #
 #  Works on both macOS and Linux. It needs pandoc:
 #     macOS:  brew install pandoc
 #     Linux:  sudo apt install pandoc
 
-# Directory of this script.
-HELPERS="$(cd "$(dirname "$0")" && pwd)/helpers"
+# Directory of this script, which is the root of the site.
+ROOT="$(cd "$(dirname "$0")" && pwd)"
 
 if ! command -v pandoc > /dev/null 2>&1; then
    echo "Error: pandoc is not installed."
@@ -33,29 +32,14 @@ name=$(basename "$1")
 bname="${name%.*}"
 
 
-#    styling.css
-if test -f "../../styling.css"; then
-   cp "$HELPERS/styling.css" ./../..
-   pref="../../"
-elif test -f "../styling.css"; then
-   cp "$HELPERS/styling.css" ./..
-   pref="../"
-else
-   cp "$HELPERS/styling.css" .
-   pref=""
+#    The page links to styling.css and styling.js next to it.
+#    They already sit in the root; for a page in a subfolder, copy them there.
+if [ "$PWD" != "$ROOT" ]; then
+   cp "$ROOT/styling.css" .
+   cp "$ROOT/styling.js" .
 fi
-
-#    styling.js
-if test -f "../../styling.js"; then
-   cp "$HELPERS/styling.js" ./../..
-   jspref="../../"
-elif test -f "../styling.js"; then
-   cp "$HELPERS/styling.js" ./..
-   jspref="../"
-else
-   cp "$HELPERS/styling.js" .
-   jspref=""
-fi
+pref=""
+jspref=""
 
 if [ -s "title.txt" ]; then
    # The file exists and is not empty.
@@ -142,7 +126,7 @@ awk '
 pandoc -s \
 --from markdown+smart+lists_without_preceding_blankline-simple_tables-multiline_tables+hard_line_breaks \
 --to=html5 \
---template="$HELPERS/template.html" \
+--template="$ROOT/template.html" \
 --css="${pref}styling.css" \
 --metadata pagetitle="$pagename" \
 --include-in-header=include-js.html \
