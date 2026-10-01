@@ -131,7 +131,7 @@ Niloofar Montazeri
 
 UCSC
    [CSE 140: Introduction to Artificial Intelligence](https://niloomon.github.io/CSE140-Website/), S'24
-   CSE 101: Introduction to Data Structures and Algorithms, W'24, Su'24
+   [CSE 101: Introduction to Data Structures and Algorithms](https://niloomon.github.io/slugcse101/), W'24, Su'24
 
 UCR
    Introduction to Artificial Intelligence, 2017, 2020-2022
